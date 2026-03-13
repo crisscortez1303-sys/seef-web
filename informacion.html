@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://i.ibb.co/S47yN9h3/Logo-Logotipo-Marca-Personal-Negocio-Sencillo-Rosa.png">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Unbounded:wght@200;300;400;700;900&family=Outfit:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>Información | S.E.E.F.</title>
+    <style>
+        :root {
+            --bg:    #060302;
+            --red:   #8b1a1a;
+            --red2:  #c02020;
+            --beige: #e8dcc8;
+            --bei2:  #c8b89a;
+            --dim:   rgba(232,220,200,0.055);
+            --bord:  rgba(139,26,26,0.38);
+            --muted: rgba(232,220,200,0.42);
+        }
+        *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+        html { scroll-behavior:smooth; }
+
+        body {
+            background:var(--bg); color:var(--beige);
+            font-family:'Outfit',sans-serif;
+            overflow-x:hidden; cursor:none;
+        }
+
+        body::before {
+            content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+            background:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='0.025'/%3E%3C/svg%3E");
+        }
+
+        /* CURSOR */
+        #cur  { position:fixed; z-index:9999; pointer-events:none; width:7px; height:7px; border-radius:50%; background:var(--red); transform:translate(-50%,-50%); transition:width .2s,height .2s,background .2s; }
+        #curR { position:fixed; z-index:9998; pointer-events:none; width:26px; height:26px; border-radius:50%; border:1px solid rgba(139,26,26,.55); transform:translate(-50%,-50%); }
+        body.h #cur  { width:14px; height:14px; background:var(--beige); }
+        body.h #curR { width:44px; height:44px; border-color:var(--red2); }
+
+        /* VERTICAL RULES */
+        .vr { position:fixed; top:0; bottom:0; width:1px; z-index:0; pointer-events:none; background:linear-gradient(to bottom,transparent,rgba(139,26,26,.18) 20%,rgba(139,26,26,.18) 80%,transparent); }
+        .vr-l { left:5.5rem; } .vr-r { right:5.5rem; }
+
+        /* BLOBS */
+        .blob { position:fixed; border-radius:50%; filter:blur(160px); pointer-events:none; z-index:0; }
+        .b1 { width:700px; height:700px; background:radial-gradient(circle,rgba(139,26,26,.15) 0%,transparent 70%); top:-250px; left:-200px; animation:db 16s ease-in-out infinite alternate; }
+        .b2 { width:500px; height:500px; background:radial-gradient(circle,rgba(139,26,26,.08) 0%,transparent 70%); bottom:-100px; right:-150px; animation:db 22s ease-in-out infinite alternate-reverse; }
+        @keyframes db { from{transform:translateY(0) scale(1)} to{transform:translateY(60px) scale(1.1)} }
+
+        /* NAVBAR */
+        .nav {
+            position:fixed; top:0; left:0; right:0; z-index:100;
+            height:62px; display:flex; align-items:center; justify-content:space-between;
+            padding:0 2.5rem;
+            background:rgba(6,3,2,.82); backdrop-filter:blur(22px);
+            border-bottom:1px solid var(--bord);
+        }
+        .n-brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; font-family:'Anton',sans-serif; font-size:1.35rem; letter-spacing:.14em; color:var(--red); }
+        .n-brand img { width:30px; height:30px; border-radius:50%; border:1.5px solid var(--bord); object-fit:cover; }
+        .n-links { display:flex; gap:1.6rem; }
+        .n-links a { color:var(--muted); text-decoration:none; font-size:.72rem; font-weight:500; letter-spacing:.12em; text-transform:uppercase; transition:color .2s; position:relative; }
+        .n-links a::after { content:''; position:absolute; bottom:-3px; left:0; right:0; height:1px; background:var(--red); transform:scaleX(0); transform-origin:left; transition:transform .3s; }
+        .n-links a:hover,.n-links a.on { color:var(--beige); }
+        .n-links a.on::after,.n-links a:hover::after { transform:scaleX(1); }
+        .n-btn { text-decoration:none; padding:.36rem 1.1rem; border:1.5px solid var(--red); color:var(--red); font-size:.7rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase; background:rgba(139,26,26,.1); border-radius:2px; transition:all .25s; }
+        .n-btn:hover { background:var(--red); color:var(--beige); box-shadow:0 0 20px rgba(139,26,26,.55); }
+        .ham { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:.3rem; }
+        .ham span { display:block; width:20px; height:1.5px; background:var(--red); border-radius:2px; transition:transform .3s,opacity .3s; }
+        .ham.on span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+        .ham.on span:nth-child(2){opacity:0}
+        .ham.on span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+        .mob { display:none; position:fixed; top:62px; left:0; right:0; background:rgba(6,3,2,.98); backdrop-filter:blur(20px); border-bottom:1px solid var(--bord); z-index:199; flex-direction:column; padding:1.5rem; gap:.75rem; }
+        .mob.on { display:flex; }
+        .mob a { color:var(--muted); text-decoration:none; font-size:.9rem; letter-spacing:.1em; text-transform:uppercase; padding:.5rem 0; border-bottom:1px solid var(--bord); transition:color .2s; }
+        .mob a:last-child { border-bottom:none; }
+        .mob a:hover,.mob a.on { color:var(--red); }
+
+        /* PAGE HERO */
+        .page-hero {
+            position:relative; z-index:1;
+            padding:130px 5.5rem 5rem;
+            border-bottom:1px solid var(--bord);
+            overflow:hidden;
+        }
+        .ph-ghost {
+            position:absolute; right:-2vw; top:50%; transform:translateY(-50%);
+            font-family:'Anton',sans-serif; font-size:clamp(14rem,28vw,38rem);
+            line-height:1; color:transparent; -webkit-text-stroke:1px rgba(139,26,26,.055);
+            user-select:none; pointer-events:none;
+        }
+        .ph-bar { position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(to bottom,transparent,var(--red) 30%,var(--red) 70%,transparent); }
+
+        .ph-kick {
+            display:flex; align-items:center; gap:.7rem;
+            font-family:'Unbounded',sans-serif; font-size:.52rem; font-weight:700; letter-spacing:.38em; text-transform:uppercase; color:var(--red);
+            margin-bottom:1.4rem; opacity:0; animation:sX .6s .1s forwards;
+        }
+        .ph-kick em { display:block; width:32px; height:1px; background:var(--red); font-style:normal; }
+        @keyframes sX { from{opacity:0;transform:translateX(-20px)} to{opacity:1;transform:translateX(0)} }
+
+        .ph-h1 {
+            font-family:'Anton',sans-serif;
+            font-size:clamp(4rem,12vw,12rem);
+            line-height:.88; text-transform:uppercase; letter-spacing:-.02em;
+            opacity:0; animation:cU .8s .2s forwards;
+        }
+        .ph-h1 .l1 { display:block; color:var(--beige); }
+        .ph-h1 .l2 { display:block; color:transparent; -webkit-text-stroke:2px var(--red); }
+        @keyframes cU { from{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(10px)} to{opacity:1;clip-path:inset(0% 0 0 0);transform:translateY(0)} }
+
+        .ph-p { font-size:.9rem; font-weight:300; line-height:1.9; color:var(--muted); max-width:500px; margin-top:1.6rem; opacity:0; animation:fU .6s .55s forwards; }
+        @keyframes fU { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+        /* MAIN */
+        main { position:relative; z-index:1; max-width:1300px; margin:0 auto; padding:0 5.5rem 8rem; }
+
+        /* SECTION HEADER */
+        .sh {
+            padding:5.5rem 0 3rem; border-bottom:1px solid var(--bord); margin-bottom:3.5rem;
+            opacity:0; transform:translateY(20px); transition:opacity .6s,transform .6s;
+        }
+        .sh.vis { opacity:1; transform:translateY(0); }
+        .sk { display:inline-flex; align-items:center; gap:.55rem; font-family:'Unbounded',sans-serif; font-size:.52rem; font-weight:700; letter-spacing:.32em; text-transform:uppercase; color:var(--red); margin-bottom:1rem; }
+        .sk::before { content:''; display:block; width:18px; height:1px; background:var(--red); }
+        .st { font-family:'Anton',sans-serif; font-size:clamp(2.8rem,6vw,6.5rem); line-height:.9; text-transform:uppercase; color:var(--beige); letter-spacing:-.01em; }
+        .st .out { color:transparent; -webkit-text-stroke:1.5px var(--red); }
+        .sp { font-size:.85rem; font-weight:300; line-height:1.85; color:var(--muted); max-width:480px; margin-top:.8rem; }
+
+        /* CONTACTO GRID */
+        .c-grid { display:grid; grid-template-columns:1fr 320px; gap:2.5rem; align-items:start; }
+
+        /* REDES LIST — editorial rows */
+        .r-list { border-top:1px solid var(--bord); }
+
+        .r-row {
+            display:grid; grid-template-columns:52px 1fr auto;
+            align-items:center; gap:1.8rem;
+            padding:1.7rem 0;
+            border-bottom:1px solid var(--bord);
+            text-decoration:none; color:inherit;
+            position:relative; overflow:hidden;
+            opacity:0; transform:translateX(-24px);
+            transition:opacity .5s,transform .5s;
+        }
+        .r-row.vis { opacity:1; transform:translateX(0); }
+        .r-row::before { content:''; position:absolute; inset:0; background:rgba(139,26,26,.042); transform:scaleX(0); transform-origin:left; transition:transform .45s cubic-bezier(.77,0,.18,1); }
+        .r-row::after  { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:var(--red); transform:scaleY(0); transform-origin:bottom; transition:transform .35s; }
+        .r-row:hover::before { transform:scaleX(1); }
+        .r-row:hover::after  { transform:scaleY(1); }
+
+        .r-ico {
+            position:relative; z-index:1;
+            width:48px; height:48px; border-radius:50%;
+            background:rgba(139,26,26,.12); border:1px solid var(--bord);
+            display:flex; align-items:center; justify-content:center;
+            font-size:1.2rem; color:var(--red); transition:all .3s;
+        }
+        .r-row:hover .r-ico { background:rgba(139,26,26,.28); border-color:var(--red); box-shadow:0 0 16px rgba(139,26,26,.5); }
+
+        .r-info { position:relative; z-index:1; }
+        .r-net  { font-family:'Anton',sans-serif; font-size:1.15rem; letter-spacing:.06em; color:var(--beige); line-height:1; margin-bottom:.25rem; }
+        .r-hndl { font-family:'Unbounded',sans-serif; font-size:.62rem; font-weight:700; color:var(--red); letter-spacing:.05em; margin-bottom:.2rem; }
+        .r-desc { font-size:.72rem; color:var(--muted); line-height:1.5; }
+        .r-pill { display:inline-block; font-size:.52rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; padding:.18rem .55rem; border-radius:99px; background:rgba(234,179,8,.13); color:#fde68a; border:1px solid rgba(234,179,8,.3); margin-top:.25rem; }
+
+        .r-arr { position:relative; z-index:1; font-size:.72rem; color:var(--muted); opacity:0; transition:opacity .25s,transform .25s,color .25s; }
+        .r-row:hover .r-arr { opacity:1; transform:translateX(4px); color:var(--red); }
+
+        /* QR PANEL */
+        .qr-panel {
+            position:sticky; top:80px;
+            border:1px solid var(--bord); background:var(--dim);
+            padding:2.5rem 2rem; text-align:center;
+            opacity:0; animation:fU .7s .5s forwards;
+            position:relative;
+        }
+        .qr-panel::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--red),transparent); }
+        .qr-tag { font-family:'Unbounded',sans-serif; font-size:.5rem; font-weight:700; letter-spacing:.3em; text-transform:uppercase; color:var(--red); display:block; margin-bottom:1.5rem; }
+        .qr-box { width:180px; height:180px; margin:0 auto 1.4rem; border:1px solid var(--bord); padding:10px; background:#fff; transition:box-shadow .3s; }
+        .qr-box:hover { box-shadow:0 0 30px rgba(139,26,26,.5); }
+        .qr-box img { width:100%; height:100%; object-fit:contain; }
+        .qr-handle { font-family:'Anton',sans-serif; font-size:1.5rem; letter-spacing:.08em; color:var(--beige); margin-bottom:.4rem; }
+        .qr-cap { font-size:.72rem; font-weight:300; color:var(--muted); line-height:1.6; }
+
+        /* DIVIDER */
+        .hdiv { width:100%; height:1px; background:linear-gradient(90deg,transparent,var(--bord),transparent); margin:5.5rem 0; position:relative; z-index:1; }
+
+        /* ESTATUTO */
+        .est-wrap { display:grid; grid-template-columns:250px 1fr; gap:2rem; align-items:start; }
+
+        /* INDEX SIDEBAR */
+        .est-idx {
+            position:sticky; top:80px;
+            border:1px solid var(--bord); background:var(--dim);
+            overflow:hidden;
+            opacity:0; transform:translateY(20px); transition:opacity .6s,transform .6s;
+        }
+        .est-idx.vis { opacity:1; transform:translateY(0); }
+        .est-idx::before { content:''; display:block; height:2px; background:linear-gradient(90deg,transparent,var(--red),transparent); }
+        .idx-lbl { font-family:'Unbounded',sans-serif; font-size:.52rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--red); padding:1.4rem 1.6rem .8rem; }
+        .idx-it {
+            display:block; font-size:.76rem; font-weight:300; color:var(--muted);
+            padding:.72rem 1.6rem; border-left:2px solid transparent;
+            cursor:pointer; transition:color .2s,background .2s,border-color .2s; text-decoration:none;
+        }
+        .idx-it:hover,.idx-it.on { color:var(--beige); background:rgba(139,26,26,.07); border-left-color:var(--red); }
+
+        /* ARTICLES DOC */
+        .est-doc {
+            border:1px solid var(--bord); background:var(--dim);
+            position:relative; overflow:hidden;
+            opacity:0; transform:translateY(20px); transition:opacity .6s .15s,transform .6s .15s;
+        }
+        .est-doc.vis { opacity:1; transform:translateY(0); }
+        .est-doc::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,var(--red),transparent); }
+
+        .art {
+            padding:2.5rem 3rem;
+            border-bottom:1px solid var(--bord);
+            scroll-margin-top:80px;
+            transition:background .3s;
+        }
+        .art:last-child { border-bottom:none; }
+        .art:hover { background:rgba(139,26,26,.03); }
+
+        .art-n { font-family:'Unbounded',sans-serif; font-size:.5rem; font-weight:700; letter-spacing:.28em; text-transform:uppercase; color:var(--red); margin-bottom:.5rem; }
+        .art-t { font-family:'Anton',sans-serif; font-size:1.5rem; letter-spacing:.06em; color:var(--beige); line-height:1; margin-bottom:1rem; }
+        .art-b { font-size:.85rem; font-weight:300; color:var(--muted); line-height:1.95; }
+        .art-b p { margin-bottom:.65rem; }
+        .art-b p:last-child { margin-bottom:0; }
+        .art-b ul { padding-left:1.2rem; display:flex; flex-direction:column; gap:.4rem; margin:.4rem 0 .6rem; }
+        .art-b li::marker { color:var(--red); }
+        .art-b strong { color:var(--beige); font-weight:600; }
+
+        /* FOOTER */
+        footer { position:relative; z-index:1; border-top:1px solid var(--bord); padding:2rem 5.5rem; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; }
+        .f1 { font-family:'Anton',sans-serif; font-size:1.9rem; letter-spacing:.1em; color:var(--red); }
+        .f2 { font-family:'Unbounded',sans-serif; font-size:.5rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); text-align:center; }
+        .f3 { font-family:'Unbounded',sans-serif; font-size:.5rem; font-weight:700; letter-spacing:.22em; text-transform:uppercase; color:var(--muted); text-align:right; }
+
+        /* RESPONSIVE */
+        @media(max-width:1100px) {
+            main,.page-hero { padding-left:2.5rem; padding-right:2.5rem; }
+            .vr { display:none; }
+            footer { padding-left:2.5rem; padding-right:2.5rem; }
+        }
+        @media(max-width:860px) {
+            .c-grid { grid-template-columns:1fr; }
+            .est-wrap { grid-template-columns:1fr; }
+            .est-idx { position:relative; top:0; }
+        }
+        @media(max-width:768px) {
+            .nav { padding:0 1.2rem; }
+            .n-links,.n-btn { display:none; }
+            .ham { display:flex; }
+            body { cursor:auto; }
+            #cur,#curR { display:none; }
+            .page-hero { padding:110px 1.5rem 3.5rem; }
+            main { padding-left:1.5rem; padding-right:1.5rem; }
+            .r-row { grid-template-columns:44px 1fr; gap:1rem; }
+            .r-arr { display:none; }
+            .art { padding:2rem 1.5rem; }
+            footer { grid-template-columns:1fr; gap:.7rem; padding:1.5rem; text-align:center; }
+            .f1,.f3 { text-align:center; }
+        }
+        @media(max-width:480px) {
+            .ph-h1 { font-size:clamp(3rem,13vw,6rem); }
+            .st { font-size:clamp(2.2rem,9vw,4rem); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+<div class="vr vr-l"></div>
+<div class="vr vr-r"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+
+<!-- NAVBAR -->
+<nav class="nav">
+    <a href="index.html" class="n-brand">
+        <img src="https://i.ibb.co/S47yN9h3/Logo-Logotipo-Marca-Personal-Negocio-Sencillo-Rosa.png" alt="S.E.E.F.">
+        S.E.E.F.
+    </a>
+    <div class="n-links">
+        <a href="index.html">Inicio</a>
+        <a href="actividades.html">Actividades</a>
+        <a href="ranking.html">Golden Cup</a>
+        <a href="propuestas.html">Propuestas</a>
+        <a href="alianzas.html">Alianzas</a>
+        <a href="informacion.html" class="on">Información</a>
+    </div>
+    <a href="sumate.html" class="n-btn">Sumate</a>
+    <button class="ham" id="ham" onclick="toggleHam()"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob" id="mob">
+    <a href="index.html">Inicio</a>
+    <a href="actividades.html">Actividades</a>
+    <a href="ranking.html">Golden Cup</a>
+    <a href="propuestas.html">Propuestas</a>
+    <a href="alianzas.html">Alianzas</a>
+    <a href="informacion.html" class="on">Información</a>
+    <a href="sumate.html" style="color:var(--red)">Sumate →</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+    <div class="ph-ghost">INFO</div>
+    <div class="ph-bar"></div>
+    <div class="ph-kick"><em></em>S.E.E.F. · Centro de Estudiantes</div>
+    <h1 class="ph-h1">
+        <span class="l1">Información</span>
+        <span class="l2">&amp; Contacto</span>
+    </h1>
+    <p class="ph-p">Todo lo que necesitás saber sobre S.E.E.F.: cómo encontrarnos y el estatuto estudiantil que nos guía.</p>
+</div>
+
+<main>
+
+    <!-- CONTACTO -->
+    <div class="sh" id="sh1">
+        <div class="sk">Encontranos</div>
+        <h2 class="st">Nuestras <span class="out">redes</span></h2>
+        <p class="sp">Seguinos o escribinos directamente. Siempre hay alguien del equipo disponible.</p>
+    </div>
+
+    <div class="c-grid">
+        <div class="r-list">
+
+            <a href="https://www.instagram.com/s.e.e.f_cas/" target="_blank" class="r-row" data-d="0">
+                <div class="r-ico"><i class="fa-brands fa-instagram"></i></div>
+                <div class="r-info">
+                    <div class="r-net">Instagram</div>
+                    <div class="r-hndl">@S.E.E.F._CAS</div>
+                    <div class="r-desc">Novedades, eventos y contenido del día a día.</div>
+                </div>
+                <div class="r-arr"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+
+            <a href="https://wa.me/+59171493845" target="_blank" class="r-row" data-d="80">
+                <div class="r-ico"><i class="fa-brands fa-whatsapp"></i></div>
+                <div class="r-info">
+                    <div class="r-net">WhatsApp</div>
+                    <div class="r-hndl">+591 71 493 845</div>
+                    <div class="r-desc">Consultas rápidas y comunicación directa.</div>
+                </div>
+                <div class="r-arr"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+
+            <a href="https://tiktok.com/@TUUSUARIO" target="_blank" class="r-row" data-d="160">
+                <div class="r-ico"><i class="fa-brands fa-tiktok"></i></div>
+                <div class="r-info">
+                    <div class="r-net">TikTok</div>
+                    <div class="r-hndl">@usuario_tiktok</div>
+                    <div class="r-desc">Videos, momentos y lo mejor de nuestros eventos.</div>
+                    <span class="r-pill">⚠ Reemplazar usuario</span>
+                </div>
+                <div class="r-arr"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+
+            <a href="mailto:seef.26.forever@gmail.com" class="r-row" data-d="240">
+                <div class="r-ico"><i class="fa-solid fa-envelope"></i></div>
+                <div class="r-info">
+                    <div class="r-net">Email</div>
+                    <div class="r-hndl">seef.26.forever@gmail.com</div>
+                    <div class="r-desc">Para consultas formales o propuestas escritas.</div>
+                </div>
+                <div class="r-arr"><i class="fa-solid fa-arrow-right"></i></div>
+            </a>
+
+        </div>
+
+        <!-- QR -->
+        <div class="qr-panel">
+            <span class="qr-tag">Escaneá y seguinos</span>
+            <div class="qr-box">
+                <img src="qr-instagram.png" alt="QR Instagram S.E.E.F._CAS">
+            </div>
+            <div class="qr-handle">@S.E.E.F._CAS</div>
+            <p class="qr-cap">Apuntá la cámara al código<br>y seguinos en Instagram.</p>
+        </div>
+    </div>
+
+    <div class="hdiv"></div>
+
+    <!-- ESTATUTO -->
+    <div class="sh" id="sh2">
+        <div class="sk">Reglamento</div>
+        <h2 class="st">Estatuto <span class="out">estudiantil</span></h2>
+        <p class="sp">El documento que establece cómo funciona S.E.E.F., los derechos estudiantiles y las normas de convivencia.</p>
+    </div>
+
+    <div class="est-wrap">
+
+        <div class="est-idx" id="estIdx">
+            <div class="idx-lbl">Índice</div>
+            <a class="idx-it on"  onclick="goArt('art1',this)">Art. 1 · Nombre y objeto</a>
+            <a class="idx-it"     onclick="goArt('art2',this)">Art. 2 · Miembros</a>
+            <a class="idx-it"     onclick="goArt('art3',this)">Art. 3 · Derechos</a>
+            <a class="idx-it"     onclick="goArt('art4',this)">Art. 4 · Obligaciones</a>
+            <a class="idx-it"     onclick="goArt('art5',this)">Art. 5 · Autoridades</a>
+            <a class="idx-it"     onclick="goArt('art6',this)">Art. 6 · Asambleas</a>
+            <a class="idx-it"     onclick="goArt('art7',this)">Art. 7 · Recursos</a>
+            <a class="idx-it"     onclick="goArt('art8',this)">Art. 8 · Reforma</a>
+        </div>
+
+        <div class="est-doc" id="estDoc">
+
+            <div class="art" id="art1">
+                <div class="art-n">Artículo 01</div>
+                <div class="art-t">NOMBRE Y OBJETO</div>
+                <div class="art-b">
+                    <p>La organización se denominará <strong>S.E.E.F. — Solución Equitativa Estudiantil Fortalecida</strong>, centro de estudiantes del establecimiento educativo.</p>
+                    <p>Su objeto es representar los intereses de todos los estudiantes, promover su participación activa en la vida institucional y fomentar la convivencia, el respeto y el desarrollo integral de la comunidad educativa.</p>
+                </div>
+            </div>
+
+            <div class="art" id="art2">
+                <div class="art-n">Artículo 02</div>
+                <div class="art-t">MIEMBROS</div>
+                <div class="art-b">
+                    <p>Son miembros de S.E.E.F. todos los estudiantes regularmente inscriptos en el establecimiento, independientemente de su curso, turno o condición académica.</p>
+                    <ul>
+                        <li>Todo estudiante tiene derecho a participar en las actividades organizadas por S.E.E.F.</li>
+                        <li>La membresía es automática desde el inicio del ciclo lectivo.</li>
+                        <li>No se requiere cuota ni inscripción para ser miembro.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="art" id="art3">
+                <div class="art-n">Artículo 03</div>
+                <div class="art-t">DERECHOS ESTUDIANTILES</div>
+                <div class="art-b">
+                    <p>Todo estudiante tiene derecho a:</p>
+                    <ul>
+                        <li>Ser tratado con respeto y dignidad por todos los miembros de la comunidad educativa.</li>
+                        <li>Expresar sus ideas y opiniones libremente dentro del marco institucional.</li>
+                        <li>Participar en las asambleas estudiantiles y emitir su voto.</li>
+                        <li>Acceder a la información sobre las actividades y recursos de S.E.E.F.</li>
+                        <li>Presentar propuestas, reclamos y sugerencias a través de los canales habilitados.</li>
+                        <li>Recibir una respuesta formal ante cualquier reclamo presentado.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="art" id="art4">
+                <div class="art-n">Artículo 04</div>
+                <div class="art-t">OBLIGACIONES</div>
+                <div class="art-b">
+                    <p>Los miembros de S.E.E.F. se comprometen a:</p>
+                    <ul>
+                        <li>Respetar el presente estatuto y las decisiones tomadas en asamblea.</li>
+                        <li>Tratar con respeto a todos los compañeros, docentes y autoridades.</li>
+                        <li>Participar responsablemente en las actividades convocadas.</li>
+                        <li>Cuidar los espacios e instalaciones del establecimiento.</li>
+                        <li>Actuar con transparencia y honestidad en el ejercicio de cualquier cargo.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="art" id="art5">
+                <div class="art-n">Artículo 05</div>
+                <div class="art-t">AUTORIDADES</div>
+                <div class="art-b">
+                    <p>S.E.E.F. estará conducido por una Comisión Directiva elegida por votación estudiantil, integrada por:</p>
+                    <ul>
+                        <li><strong>Presidencia:</strong> representa a S.E.E.F. ante las autoridades institucionales.</li>
+                        <li><strong>Vicepresidencia:</strong> coordina las áreas y reemplaza al presidente en su ausencia.</li>
+                        <li><strong>Secretaría:</strong> lleva el registro de reuniones, comunicaciones y acuerdos.</li>
+                        <li><strong>Tesorería:</strong> administra los fondos con transparencia y rinde cuentas mensualmente.</li>
+                        <li><strong>Coordinadores de área:</strong> Deportes, Arte y Cultura, Comunicación y Relaciones.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="art" id="art6">
+                <div class="art-n">Artículo 06</div>
+                <div class="art-t">ASAMBLEAS</div>
+                <div class="art-b">
+                    <p>Las asambleas estudiantiles son el órgano máximo de decisión de S.E.E.F. Se realizarán con la siguiente periodicidad:</p>
+                    <ul>
+                        <li><strong>Asamblea ordinaria:</strong> una vez por mes durante el ciclo lectivo.</li>
+                        <li><strong>Asamblea extraordinaria:</strong> convocada por la Comisión Directiva o por petición del 20% de los estudiantes.</li>
+                    </ul>
+                    <p>Las decisiones se tomarán por mayoría simple de los presentes. Toda asamblea será pública y abierta a todos los estudiantes.</p>
+                </div>
+            </div>
+
+            <div class="art" id="art7">
+                <div class="art-n">Artículo 07</div>
+                <div class="art-t">RECURSOS</div>
+                <div class="art-b">
+                    <p>Los recursos de S.E.E.F. podrán provenir de:</p>
+                    <ul>
+                        <li>Aportes voluntarios de los estudiantes.</li>
+                        <li>Recaudación en eventos organizados por S.E.E.F.</li>
+                        <li>Aportes institucionales o de terceros debidamente informados a la asamblea.</li>
+                    </ul>
+                    <p>La Tesorería publicará un balance mensual accesible a todos los estudiantes. Ningún fondo podrá ser utilizado sin aprobación de la Comisión Directiva.</p>
+                </div>
+            </div>
+
+            <div class="art" id="art8">
+                <div class="art-n">Artículo 08</div>
+                <div class="art-t">REFORMA DEL ESTATUTO</div>
+                <div class="art-b">
+                    <p>El presente estatuto podrá ser reformado únicamente en asamblea extraordinaria convocada a tal efecto, con la aprobación de los dos tercios de los presentes.</p>
+                    <p>Toda reforma deberá ser comunicada a la comunidad educativa con al menos siete días de anticipación a la asamblea.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <span class="f1">S.E.E.F.</span>
+    <span class="f2">Solución · Equitativa · Estudiantil · Fortalecida</span>
+    <span class="f3">Centro de Estudiantes · 2026–2027</span>
+</footer>
+
+<script>
+/* CURSOR */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function a(){tx+=(mx-tx)*.1;ty+=(my-ty)*.1;curR.style.left=tx+'px';curR.style.top=ty+'px';requestAnimationFrame(a);})();
+document.querySelectorAll('a,button,.r-row,.art,.idx-it').forEach(el=>{
+    el.addEventListener('mouseenter',()=>document.body.classList.add('h'));
+    el.addEventListener('mouseleave',()=>document.body.classList.remove('h'));
+});
+
+/* HAMBURGER */
+function toggleHam(){document.getElementById('ham').classList.toggle('on');document.getElementById('mob').classList.toggle('on');}
+
+/* SCROLL REVEAL */
+const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            setTimeout(()=>e.target.classList.add('vis'),parseInt(e.target.dataset.d||0));
+            io.unobserve(e.target);
+        }
+    });
+},{threshold:.08});
+document.querySelectorAll('.r-row,.sh,.est-idx,.est-doc').forEach(el=>io.observe(el));
+
+/* ARTICLE NAVIGATION */
+function goArt(id,el){
+    document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+    document.querySelectorAll('.idx-it').forEach(i=>i.classList.remove('on'));
+    el.classList.add('on');
+}
+
+/* AUTO HIGHLIGHT SIDEBAR ON SCROLL */
+const arts=document.querySelectorAll('.art');
+const idxs=document.querySelectorAll('.idx-it');
+new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            const i=Array.from(arts).indexOf(e.target);
+            idxs.forEach(x=>x.classList.remove('on'));
+            if(idxs[i]) idxs[i].classList.add('on');
+        }
+    });
+},{threshold:.4,rootMargin:'-60px 0px -40% 0px'}).observe && arts.forEach(a=>{
+    new IntersectionObserver(entries=>{
+        entries.forEach(e=>{
+            if(e.isIntersecting){
+                const i=Array.from(arts).indexOf(e.target);
+                idxs.forEach(x=>x.classList.remove('on'));
+                if(idxs[i]) idxs[i].classList.add('on');
+            }
+        });
+    },{threshold:.35,rootMargin:'-62px 0px -38% 0px'}).observe(a);
+});
+</script>
+</body>
+</html>

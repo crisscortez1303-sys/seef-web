@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>S.E.E.F. | Propuestas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="https://i.ibb.co/S47yN9h3/Logo-Logotipo-Marca-Personal-Negocio-Sencillo-Rosa.png">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+    :root{
+    --bg:#080403;
+    --granate:#8b1a1a;
+    --granate2:#b02020;
+    --beige:#e8dcc8;
+    --beige-dim:rgba(232,220,200,0.06);
+    --border:rgba(139,26,26,0.35);
+    --glow:rgba(139,26,26,0.6);
+    --muted:rgba(232,220,200,0.45);
+    --text:#e8dcc8;
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;cursor:none;min-height:100vh}
+
+    /* CURSOR */
+    #cur{position:fixed;width:10px;height:10px;background:var(--granate);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+    #curR{position:fixed;width:32px;height:32px;border:1px solid rgba(139,26,26,.5);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:left .12s ease-out,top .12s ease-out,width .3s,height .3s}
+    body.hov #cur{width:18px;height:18px;background:var(--granate2)}
+    body.hov #curR{width:52px;height:52px;border-color:var(--granate)}
+
+    /* NOISE */
+    body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.032'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+
+    /* BLOBS */
+    .blob{position:fixed;border-radius:50%;filter:blur(160px);pointer-events:none;z-index:0}
+    .b1{width:700px;height:700px;background:radial-gradient(circle,rgba(139,26,26,.15) 0%,transparent 70%);top:-200px;right:-200px;animation:db 20s ease-in-out infinite alternate}
+    .b2{width:500px;height:500px;background:radial-gradient(circle,rgba(139,26,26,.08) 0%,transparent 70%);bottom:0;left:-150px;animation:db 26s ease-in-out infinite alternate-reverse}
+    @keyframes db{from{transform:translateY(0) scale(1)}to{transform:translateY(80px) scale(1.08)}}
+
+    /* NAV */
+    .nav{position:fixed;top:0;left:0;right:0;z-index:100;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;background:rgba(8,4,3,.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+    .nav-brand { display:flex; align-items:center; gap:.6rem; text-decoration:none; font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:.18em; color:var(--granate); }
+        .nav-brand img { width:34px; height:34px; border-radius:50%; border:1.5px solid var(--border); object-fit:cover; }
+    .nb{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.18em;color:var(--granate)}
+    .nl{display:flex;gap:1.8rem}
+    .nl a{color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;position:relative}
+    .nl a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--granate);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+    .nl a:hover,.nl a.active{color:var(--beige)}
+    .nl a.active::after,.nl a:hover::after{transform:scaleX(1)}
+    .ncta{text-decoration:none;padding:.4rem 1.2rem;border:1.5px solid var(--granate);color:var(--granate);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:3px;background:rgba(139,26,26,.12);transition:all .25s}
+    .ncta:hover{background:var(--granate);color:var(--beige);box-shadow:0 0 24px var(--glow)}
+    .ham{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:none;padding:.4rem}
+    .ham span{display:block;width:22px;height:2px;background:var(--granate);border-radius:2px;transition:transform .3s,opacity .3s}
+    .mob-menu{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(8,4,3,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);z-index:199;flex-direction:column;padding:1.5rem;gap:.8rem}
+    .mob-menu.open{display:flex}
+    .mob-menu a{color:var(--muted);text-decoration:none;font-size:.92rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:.55rem 0;border-bottom:1px solid var(--border);transition:color .2s}
+    .mob-menu a:last-child{border-bottom:none}
+    .mob-menu a:hover{color:var(--granate)}
+
+    /* ── PAGE HEADER ── */
+    .page-header{
+    position:relative;z-index:1;
+    padding:10rem 4rem 5rem;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4rem;
+    align-items:end;
+    border-bottom:1px solid var(--border);
+    max-width:1400px;
+    margin:0 auto;
+    }
+    .ph-breadcrumb{display:flex;align-items:center;gap:.6rem;font-size:.62rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-bottom:2rem;opacity:0;animation:fu .6s .1s forwards}
+    .ph-breadcrumb a{color:var(--granate);text-decoration:none;transition:color .2s}
+    .ph-breadcrumb a:hover{color:var(--beige)}
+    .ph-breadcrumb span{color:var(--border)}
+    .ph-title{font-family:'Cormorant Garamond',serif;font-size:clamp(4rem,8vw,8rem);font-weight:700;line-height:.85;letter-spacing:-.02em;opacity:0;animation:fu .9s .2s forwards}
+    .ph-title .t1{display:block;color:var(--beige)}
+    .ph-title .t2{display:block;color:transparent;-webkit-text-stroke:1.5px var(--granate);font-style:italic}
+    .ph-right{opacity:0;animation:fu .7s .4s forwards}
+    .ph-desc{font-size:.95rem;font-weight:300;line-height:1.9;color:var(--muted);margin-bottom:2rem}
+    .ph-count{display:flex;gap:2rem;flex-wrap:wrap}
+    .ph-count-item .n{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:700;color:var(--granate);line-height:1}
+    .ph-count-item .l{font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+
+    @keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── FILTER TABS ── */
+    .filter-bar{
+    position:sticky;top:68px;z-index:50;
+    background:rgba(8,4,3,.92);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+    padding:0 4rem;
+    display:flex;align-items:center;gap:0;
+    overflow-x:auto;
+    scrollbar-width:none;
+    }
+    .filter-bar::-webkit-scrollbar{display:none}
+    .f-tab{
+    flex-shrink:0;
+    padding:1.1rem 1.5rem;
+    font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);
+    background:none;border:none;border-bottom:2px solid transparent;
+    cursor:none;
+    transition:color .2s,border-color .2s;
+    display:flex;align-items:center;gap:.5rem;
+    }
+    .f-tab:hover{color:var(--beige)}
+    .f-tab.on{color:var(--granate);border-bottom-color:var(--granate)}
+    .f-tab .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.6}
+
+    /* ── PROPUESTAS LAYOUT — BENTO GRID ── */
+    .props-container{
+    position:relative;z-index:1;
+    max-width:1400px;margin:0 auto;
+    padding:3rem 4rem 6rem;
+    }
+
+    /* CATEGORY BLOCK */
+    .cat-block{
+    margin-bottom:5rem;
+    opacity:0;transform:translateY(30px);
+    transition:opacity .6s,transform .6s;
+    }
+    .cat-block.vis{opacity:1;transform:translateY(0)}
+    .cat-block.hidden{display:none}
+
+    .cat-label{
+    display:flex;align-items:center;gap:1rem;
+    margin-bottom:2rem;
+    padding-bottom:1rem;
+    border-bottom:1px solid var(--border);
+    }
+    .cat-label .cat-icon{
+    width:42px;height:42px;border-radius:8px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1.2rem;
+    background:rgba(139,26,26,.15);border:1px solid var(--border);
+    flex-shrink:0;
+    }
+    .cat-label .cat-name{
+    font-family:'Cormorant Garamond',serif;
+    font-size:2rem;font-weight:700;
+    color:var(--beige);
+    }
+    .cat-label .cat-count{
+    margin-left:auto;
+    font-size:.6rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);
+    background:var(--beige-dim);border:1px solid var(--border);
+    padding:.3rem .8rem;border-radius:99px;
+    }
+
+    /* BENTO GRID per category */
+    .bento{
+    display:grid;
+    grid-template-columns:repeat(12,1fr);
+    grid-auto-rows:auto;
+    gap:1rem;
+    }
+
+    /* PROP CARD — base */
+    .pc{
+    background:var(--beige-dim);
+    border:1px solid var(--border);
+    border-radius:3px;
+    padding:2rem;
+    position:relative;overflow:hidden;
+    transition:border-color .3s,background .3s,box-shadow .3s,transform .2s;
+    cursor:default;
+    }
+    .pc::before{
+    content:'';position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,var(--granate),transparent);
+    transform:scaleX(0);transform-origin:left;transition:transform .5s;
+    }
+    .pc:hover::before{transform:scaleX(1)}
+    .pc:hover{
+    border-color:var(--granate);
+    background:rgba(139,26,26,.07);
+    box-shadow:0 8px 40px rgba(139,26,26,.15);
+    transform:translateY(-2px);
+    }
+
+    /* GRID SPANS */
+    .c4{grid-column:span 4}
+    .c6{grid-column:span 6}
+    .c8{grid-column:span 8}
+    .c12{grid-column:span 12}
+    .c3{grid-column:span 3}
+    .c5{grid-column:span 5}
+    .c7{grid-column:span 7}
+
+    /* CARD INTERNAL */
+    .pc-tag{
+    display:inline-flex;align-items:center;gap:.4rem;
+    font-size:.58rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    padding:.22rem .65rem;border-radius:99px;margin-bottom:1rem;
+    }
+    .tag-infra{background:rgba(139,26,26,.2);color:#e8b4b4;border:1px solid rgba(139,26,26,.4)}
+    .tag-evento{background:rgba(139,92,246,.2);color:#c4b5fd;border:1px solid rgba(139,92,246,.4)}
+    .tag-derecho{background:rgba(59,130,246,.2);color:#93c5fd;border:1px solid rgba(59,130,246,.4)}
+    .tag-cultura{background:rgba(236,72,153,.2);color:#f9a8d4;border:1px solid rgba(236,72,153,.4)}
+    .tag-deporte{background:rgba(16,185,129,.2);color:#6ee7b7;border:1px solid rgba(16,185,129,.4)}
+    .tag-trans{background:rgba(234,179,8,.2);color:#fde68a;border:1px solid rgba(234,179,8,.4)}
+
+    .pc-icon{font-size:2rem;margin-bottom:.8rem;display:block}
+    .pc-num{
+    position:absolute;bottom:.5rem;right:1rem;
+    font-family:'Cormorant Garamond',serif;
+    font-size:5rem;font-weight:700;
+    color:rgba(232,220,200,.04);line-height:1;
+    user-select:none;pointer-events:none;
+    transition:color .3s;
+    }
+    .pc:hover .pc-num{color:rgba(232,220,200,.07)}
+    .pc-title{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.5rem;font-weight:700;
+    color:var(--beige);line-height:1.1;margin-bottom:.6rem;
+    }
+    .pc-title-lg{font-size:2.2rem}
+    .pc-desc{font-size:.8rem;line-height:1.75;color:var(--muted)}
+    .pc-badge{
+    display:inline-flex;align-items:center;gap:.4rem;
+    margin-top:1rem;
+    font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--granate);
+    opacity:0;transform:translateX(-6px);
+    transition:opacity .3s,transform .3s;
+    }
+    .pc:hover .pc-badge{opacity:1;transform:translateX(0)}
+
+    /* FEATURED card style */
+    .pc.featured{
+    background:linear-gradient(135deg,rgba(139,26,26,.12),var(--beige-dim));
+    border-color:rgba(139,26,26,.5);
+    }
+
+    /* ── MODAL ── */
+    .modal-bg{
+    position:fixed;inset:0;z-index:500;
+    background:rgba(4,2,1,.85);backdrop-filter:blur(12px);
+    display:flex;align-items:center;justify-content:center;
+    padding:2rem;
+    opacity:0;pointer-events:none;
+    transition:opacity .3s;
+    }
+    .modal-bg.open{opacity:1;pointer-events:all}
+    .modal{
+    background:#100608;
+    border:1px solid var(--border);
+    border-radius:4px;
+    max-width:640px;width:100%;
+    padding:3rem;
+    position:relative;
+    transform:scale(.92) translateY(20px);
+    transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+    max-height:85vh;
+    overflow-y:auto;
+    }
+    .modal-bg.open .modal{transform:scale(1) translateY(0)}
+    .modal::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--granate),transparent)}
+    .modal-close{
+    position:absolute;top:1.2rem;right:1.2rem;
+    background:none;border:1px solid var(--border);color:var(--muted);
+    width:32px;height:32px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:1rem;cursor:none;
+    transition:border-color .2s,color .2s;
+    }
+    .modal-close:hover{border-color:var(--granate);color:var(--granate)}
+    .modal-icon{font-size:3rem;margin-bottom:1rem;display:block}
+    .modal-tag{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:.22rem .65rem;border-radius:99px;margin-bottom:1rem}
+    .modal-title{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:700;color:var(--beige);line-height:1.1;margin-bottom:1.2rem}
+    .modal-body{font-size:.88rem;line-height:1.85;color:var(--muted)}
+
+    /* ── PROGRESS BAR ── */
+    .progress-bar{
+    position:fixed;top:68px;left:0;z-index:200;
+    height:2px;background:var(--granate);
+    width:0%;transition:width .1s;
+    box-shadow:0 0 8px var(--glow);
+    }
+
+    /* ── BACK BTN ── */
+    .back-btn{
+    display:inline-flex;align-items:center;gap:.6rem;
+    text-decoration:none;
+    font-size:.72rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--muted);
+    transition:color .2s,gap .2s;
+    margin-bottom:1rem;
+    }
+    .back-btn:hover{color:var(--granate);gap:.9rem}
+
+    /* FOOTER */
+    footer{position:relative;z-index:1;border-top:1px solid var(--border);padding:2rem 2.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    footer .brand{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:.18em;color:var(--granate)}
+
+    @media(max-width:1024px){
+    .page-header{grid-template-columns:1fr;padding:8rem 2rem 4rem}
+    .filter-bar{padding:0 2rem}
+    .props-container{padding:2rem 2rem 5rem}
+    .c4{grid-column:span 6}
+    .c8{grid-column:span 12}
+    .c3{grid-column:span 6}
+    .c7{grid-column:span 12}
+    .c5{grid-column:span 12}
+    }
+    @media(max-width:768px){
+    .nav{padding:0 1.2rem}
+    .nl,.ncta{display:none}
+    .ham{display:flex}
+    body{cursor:auto}
+    #cur,#curR{display:none}
+    .c4,.c6,.c8,.c12,.c3,.c5,.c7{grid-column:span 12}
+    .page-header{padding:6rem 1.5rem 3rem}
+    .filter-bar{padding:0 1rem}
+    .props-container{padding:1.5rem 1.5rem 4rem}
+    footer{flex-direction:column;gap:.6rem;text-align:center}
+    }
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="progress-bar" id="pbar"></div>
+
+<!-- NAV -->
+<nav class="nav">
+    <a href="index.html" class="nav-brand">
+        <img src="https://i.ibb.co/S47yN9h3/Logo-Logotipo-Marca-Personal-Negocio-Sencillo-Rosa.png" alt="S.E.E.F.">
+        <span>S.E.E.F.</span>
+    </a>
+  <div class="nl">
+    <a href="propuestas.html" class="active">Propuestas</a>
+    <a href="seef.html#eventos">Eventos</a>
+    <a href="seef.html#derechos">Derechos</a>
+    <a href="seef.html#equipo">Equipo</a>
+    <a href="alianzas.html">Alianzas</a>
+  </div>
+  <a class="ncta" href="seef.html#equipo">Únete</a>
+  <button class="ham" id="ham"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-menu" id="mob">
+  <a href="propuestas.html">Propuestas</a>
+  <a href="seef.html#eventos">Eventos</a>
+  <a href="seef.html#derechos">Derechos</a>
+  <a href="seef.html#equipo">Equipo</a>
+  <a href="alianzas.html">Alianzas</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="ph-left">
+    <div class="ph-breadcrumb">
+      <a href="index.html">Inicio</a>
+      <span>/</span>
+      Propuestas
+    </div>
+    <h1 class="ph-title">
+      <span class="t1">Todas las</span>
+      <span class="t2">Propuestas</span>
+    </h1>
+  </div>
+  <div class="ph-right">
+    <p class="ph-desc">Cada propuesta nace de escuchar a la comunidad estudiantil. Aquí encontrarás el detalle de cada iniciativa que S.E.E.F. lleva adelante para construir un colegio más justo, participativo y humano.</p>
+    <div class="ph-count">
+      <div class="ph-count-item">
+        <div class="n">22</div>
+        <div class="l">Total de propuestas</div>
+      </div>
+      <div class="ph-count-item">
+        <div class="n">6</div>
+        <div class="l">Categorías</div>
+      </div>
+      <div class="ph-count-item">
+        <div class="n">2026</div>
+        <div class="l">Gestión</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <button class="f-tab on" data-cat="all"><div class="dot"></div>Todas</button>
+  <button class="f-tab" data-cat="infraestructura"><div class="dot"></div>Infraestructura</button>
+  <button class="f-tab" data-cat="eventos"><div class="dot"></div>Eventos</button>
+  <button class="f-tab" data-cat="derechos"><div class="dot"></div>Derechos</button>
+  <button class="f-tab" data-cat="transparencia"><div class="dot"></div>Transparencia</button>
+  <button class="f-tab" data-cat="deporte"><div class="dot"></div>Deporte</button>
+  <button class="f-tab" data-cat="cultura"><div class="dot"></div>Cultura</button>
+</div>
+
+<!-- PROPUESTAS CONTAINER -->
+<div class="props-container">
+
+  <!-- INFRAESTRUCTURA -->
+  <div class="cat-block" data-category="infraestructura" id="cat-infra">
+    <div class="cat-label">
+      <div class="cat-icon">🏫</div>
+      <div class="cat-name">Infraestructura & Bienestar</div>
+      <div class="cat-count">8 propuestas</div>
+    </div>
+    <div class="bento">
+
+      <div class="pc c8 featured"
+        data-modal="cortinas"
+        data-icon="🚿" data-tag="tag-infra" data-taglabel="Bienestar"
+        data-title="Cortinas para los Vestidores del Baño"
+        data-full="La instalación de cortinas en los vestidores busca garantizar un espacio donde cada estudiante pueda cambiarse con tranquilidad y confianza. La privacidad no es un lujo, es una necesidad básica que fortalece el respeto entre compañeros y mejora la experiencia dentro de la institución. Un entorno seguro y cómodo impacta directamente en la autoestima y bienestar de los estudiantes.">
+        <span class="pc-icon">🚿</span>
+        <span class="pc-tag tag-infra">Bienestar</span>
+        <div class="pc-title pc-title-lg">Cortinas para los Vestidores</div>
+        <p class="pc-desc">Privacidad garantizada en los vestidores del baño. Un entorno seguro impacta directamente en la autoestima y bienestar de los estudiantes.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">01</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="botiquin"
+        data-icon="🧠" data-tag="tag-infra" data-taglabel="Salud Mental"
+        data-title="Botiquín para Psicología"
+        data-full="Contar con un botiquín destinado al área de psicología permite brindar herramientas básicas para acompañar situaciones emocionales o de crisis. Más allá de lo físico, la salud mental es una prioridad. Este recurso refuerza el compromiso institucional con el cuidado integral de los estudiantes, promoviendo un ambiente de contención y apoyo oportuno.">
+        <span class="pc-icon">🧠</span>
+        <span class="pc-tag tag-infra">Salud Mental</span>
+        <div class="pc-title">Botiquín para Psicología</div>
+        <p class="pc-desc">Herramientas básicas para acompañar situaciones emocionales o de crisis. La salud mental como prioridad institucional.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">02</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="basureros"
+        data-icon="🗑️" data-tag="tag-infra" data-taglabel="Ambiente"
+        data-title="Renovar los Basureros de cada Curso"
+        data-full="La renovación de basureros no solo mejora la estética del aula, sino que fomenta la responsabilidad colectiva y el hábito de mantener espacios limpios. Contar con recipientes adecuados y en buen estado promueve una cultura de respeto por el entorno, fortaleciendo valores de organización y conciencia ambiental dentro de la comunidad educativa.">
+        <span class="pc-icon">🗑️</span>
+        <span class="pc-tag tag-infra">Ambiente</span>
+        <div class="pc-title">Renovar los Basureros</div>
+        <p class="pc-desc">Recipientes adecuados en cada curso para fomentar la responsabilidad colectiva y conciencia ambiental.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">03</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="enchufes"
+        data-icon="⚡" data-tag="tag-infra" data-taglabel="Seguridad"
+        data-title="Renovar los Enchufes de los Cursos"
+        data-full="Actualizar los enchufes garantiza mayor seguridad eléctrica y reduce riesgos de accidentes. Además, responde a las necesidades actuales donde el uso de dispositivos electrónicos es cada vez más frecuente en el aprendizaje. Modernizar la infraestructura eléctrica significa apostar por un entorno educativo más seguro y acorde a los tiempos actuales.">
+        <span class="pc-icon">⚡</span>
+        <span class="pc-tag tag-infra">Seguridad</span>
+        <div class="pc-title">Renovar los Enchufes</div>
+        <p class="pc-desc">Mayor seguridad eléctrica y respuesta a las necesidades de aprendizaje moderno con dispositivos electrónicos.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">04</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="aromatizantes"
+        data-icon="🌿" data-tag="tag-infra" data-taglabel="Higiene"
+        data-title="Aromatizantes para Baño"
+        data-full="Implementar aromatizantes contribuye a mantener espacios más agradables y cómodos para todos. Un ambiente limpio y fresco influye directamente en la percepción de bienestar y en el cuidado colectivo de las instalaciones, generando mayor respeto por los espacios compartidos.">
+        <span class="pc-icon">🌿</span>
+        <span class="pc-tag tag-infra">Higiene</span>
+        <div class="pc-title">Aromatizantes para Baño</div>
+        <p class="pc-desc">Espacios más agradables que influyen en la percepción de bienestar y el cuidado colectivo de las instalaciones.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">05</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="alcohol"
+        data-icon="🧴" data-tag="tag-infra" data-taglabel="Salud"
+        data-title="Alcohol en Gel para el Baño"
+        data-full="La disponibilidad de alcohol en gel refuerza hábitos de higiene y prevención sanitaria dentro de la institución. Fomentar el autocuidado protege no solo a nivel individual, sino también colectivo, reduciendo riesgos de contagio y promoviendo una comunidad más saludable y consciente.">
+        <span class="pc-icon">🧴</span>
+        <span class="pc-tag tag-infra">Salud</span>
+        <div class="pc-title">Alcohol en Gel</div>
+        <p class="pc-desc">Higiene y prevención sanitaria accesible para toda la comunidad educativa. Autocuidado colectivo.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">06</div>
+      </div>
+
+      <div class="pc c8"
+        data-modal="cafeteria"
+        data-icon="☕" data-tag="tag-infra" data-taglabel="Alimentación"
+        data-title="Mejora de la Cafetería"
+        data-full="Se propone mejorar la cafetería escolar ante problemas como precios elevados, opciones limitadas y un espacio saturado que no responde a las necesidades de los estudiantes. La iniciativa plantea implementar un menú semanal variado, con alternativas saludables y económicas, además de optimizar el espacio físico o la atención para evitar la congestión. Como plan de acción, se propone realizar una reunión con el concesionario y las autoridades, presentar una encuesta estudiantil sobre preferencias y llevar un seguimiento mensual para garantizar que los cambios se cumplan.">
+        <span class="pc-icon">☕</span>
+        <span class="pc-tag tag-infra">Alimentación</span>
+        <div class="pc-title pc-title-lg">Mejora de la Cafetería</div>
+        <p class="pc-desc">Menú semanal variado con alternativas saludables y económicas. Reunión con concesionario, encuesta estudiantil y seguimiento mensual para garantizar cambios reales.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">07</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="primavera"
+        data-icon="🌸" data-tag="tag-cultura" data-taglabel="Convivencia"
+        data-title="Actividades en Primavera"
+        data-full="Organizar actividades en primavera permite generar espacios recreativos que refuercen la convivencia, la creatividad y el sentido de pertenencia. Estas iniciativas promueven la participación activa de los estudiantes, fortaleciendo la unión entre cursos y creando experiencias positivas que enriquecen la vida escolar.">
+        <span class="pc-icon">🌸</span>
+        <span class="pc-tag tag-cultura">Convivencia</span>
+        <div class="pc-title">Actividades en Primavera</div>
+        <p class="pc-desc">Espacios recreativos que refuerzan convivencia, creatividad y sentido de pertenencia entre todos los cursos.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">08</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EVENTOS -->
+  <div class="cat-block" data-category="eventos" id="cat-eventos">
+    <div class="cat-label">
+      <div class="cat-icon">🎪</div>
+      <div class="cat-name">Eventos & Programas</div>
+      <div class="cat-count">6 propuestas</div>
+    </div>
+    <div class="bento">
+
+      <div class="pc c7 featured"
+        data-modal="olympus"
+        data-icon="🏟️" data-tag="tag-deporte" data-taglabel="Deporte"
+        data-title="Olympus S.E.E.F."
+        data-full="Olympus S.E.E.F. es una propuesta para transformar los mundialitos en una competencia deportiva integral, organizada y justa, incorporando disciplinas como fútbol, básquet, vóley, atletismo y más, con un reglamento claro, árbitros designados y un sistema de puntuación renovado y transparente. El torneo iniciará con una fase de clasificación por cursos (1°–2°, 3°–4° y 5°–6°), donde los dos mejores de cada serie avanzará; posteriormente se jugarán cuartos de final con sorteo e inclusión del mejor tercer lugar, seguido de semifinales en eliminación directa y una final para definir los tres primeros puestos. Con esta estructura se busca aumentar la participación estudiantil, fomentar el juego limpio y fortalecer el sentido de comunidad.">
+        <span class="pc-icon">🏟️</span>
+        <span class="pc-tag tag-deporte">Deporte</span>
+        <div class="pc-title pc-title-lg">Olympus S.E.E.F.</div>
+        <p class="pc-desc">Campeonato deportivo integral: fútbol, básquet, vóley, atletismo. Fases clasificatorias, cuartos de final con sorteo, semifinales y gran final. Reglamento claro, árbitros designados.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">01</div>
+      </div>
+
+      <div class="pc c5"
+        data-modal="goldencup"
+        data-icon="🏆" data-tag="tag-trans" data-taglabel="Premio Anual"
+        data-title="The Golden Cup"
+        data-full="The Golden Cup es el máximo reconocimiento anual de la gestión, un trofeo que premia al curso que más puntos acumule a lo largo del año en actividades, convivencia y participación. Cada evento organizado por S.E.E.F sumará al ranking general, el cual podrá consultarse en tiempo real desde la sección Golden Cup del sitio. Los puntos se otorgarán según criterios como participación deportiva, eventos culturales, asistencia a asambleas y reconocimientos especiales, promoviendo que todos los estudiantes aporten con sus talentos y fortalezcan el trabajo en equipo de su curso.">
+        <span class="pc-icon">🏆</span>
+        <span class="pc-tag tag-trans">Premio Anual</span>
+        <div class="pc-title">The Golden Cup</div>
+        <p class="pc-desc">Trofeo al curso con más puntos en el año. Ranking en tiempo real. Puntos por deportes, cultura, asambleas y reconocimientos especiales.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">02</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="stage"
+        data-icon="🎤" data-tag="tag-cultura" data-taglabel="Arte"
+        data-title="S.E.E.F. Stage"
+        data-full="S.E.E.F. Stage es un espacio artístico donde los estudiantes pueden mostrar sus talentos, como música, teatro, danza, stand-up o cualquier otra expresión creativa. La participación se realiza mediante inscripción previa con los representantes de cada curso y se organizará al menos una edición por año, promoviendo que cada alumno pueda destacar y compartir su talento con la comunidad.">
+        <span class="pc-icon">🎤</span>
+        <span class="pc-tag tag-cultura">Arte</span>
+        <div class="pc-title">S.E.E.F. Stage</div>
+        <p class="pc-desc">Espacio artístico para música, teatro, danza y stand-up. Al menos una edición por año. Inscripción por representantes de curso.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">03</div>
+      </div>
+
+      <div class="pc c8"
+        data-modal="enigma"
+        data-icon="🔮" data-tag="tag-evento" data-taglabel="Competencia"
+        data-title="Enigma Challenge"
+        data-full="Enigma Challenge es una competencia escolar basada en acertijos y desafíos de lógica distribuidos por todo el colegio, donde los cursos participan en equipos para resolver un gran misterio antes que los demás. Cada equipo comienza con una pista inicial que los guía a distintas ubicaciones hasta llegar al punto final, donde se revela la solución. El curso ganador obtiene 150 puntos para la Golden Cup y un reconocimiento especial.">
+        <span class="pc-icon">🔮</span>
+        <span class="pc-tag tag-evento">Competencia</span>
+        <div class="pc-title pc-title-lg">Enigma Challenge</div>
+        <p class="pc-desc">Competencia de acertijos y lógica por todo el colegio. Equipos por curso resuelven un gran misterio siguiendo pistas en distintas ubicaciones. El ganador obtiene 150 puntos para la Golden Cup.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">04</div>
+      </div>
+
+      <div class="pc c6"
+        data-modal="diaest"
+        data-icon="🎉" data-tag="tag-cultura" data-taglabel="Celebración"
+        data-title="Día del Estudiante"
+        data-full="Se propone que el Día del Estudiante sea reconocido oficialmente por el colegio mediante una jornada especial sin clases tradicionales, con talleres opcionales, actividades recreativas y espacios de integración. La iniciativa busca fortalecer el sentido de pertenencia y valorar el rol de los estudiantes dentro de la comunidad educativa. La propuesta incluye shows, juegos y un acto simbólico donde S.E.E.F entregue reconocimientos a alumnos destacados en ámbitos académicos, deportivos y en distintas actividades, resaltando que cada estudiante puede sobresalir según su talento.">
+        <span class="pc-icon">🎉</span>
+        <span class="pc-tag tag-cultura">Celebración</span>
+        <div class="pc-title">Día del Estudiante</div>
+        <p class="pc-desc">Jornada especial sin clases con talleres, shows, juegos y reconocimientos. Cada estudiante puede sobresalir según su talento.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">05</div>
+      </div>
+
+      <div class="pc c6"
+        data-modal="reconocimiento"
+        data-icon="⭐" data-tag="tag-cultura" data-taglabel="Reconocimiento"
+        data-title="Reconocimiento a todos los Estudiantes Destacados"
+        data-full="Proponemos un sistema de reconocimiento que valore a los estudiantes en todas sus aptitudes, no únicamente en el ámbito académico. Deportes, arte, liderazgo, compañerismo, creatividad, esfuerzo y superación personal también merecen ser visibilizados. Creemos que cada estudiante destaca en algo diferente, y reconocer esa diversidad fortalece la autoestima, la motivación y el sentido de pertenencia dentro de la comunidad educativa.">
+        <span class="pc-icon">⭐</span>
+        <span class="pc-tag tag-cultura">Reconocimiento</span>
+        <div class="pc-title">Reconocimiento a Destacados</div>
+        <p class="pc-desc">Deportes, arte, liderazgo, compañerismo, creatividad y superación personal. No solo lo académico. Cada estudiante destaca en algo diferente.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">06</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DERECHOS -->
+  <div class="cat-block" data-category="derechos" id="cat-derechos">
+    <div class="cat-label">
+      <div class="cat-icon">⚖️</div>
+      <div class="cat-name">Derechos Estudiantiles</div>
+      <div class="cat-count">3 propuestas</div>
+    </div>
+    <div class="bento">
+
+      <div class="pc c12 featured"
+        data-modal="derechos"
+        data-icon="⚖️" data-tag="tag-derecho" data-taglabel="Derechos"
+        data-title="Derechos Estudiantiles"
+        data-full="Se propone garantizar que los derechos de los estudiantes sean respetados de manera efectiva mediante la creación de un protocolo claro, accesible y transparente. Actualmente existen problemas como la falta de canales definidos para reportar irregularidades, el desconocimiento del reglamento estudiantil y la ausencia de respuestas ante situaciones de injusticia. Para solucionarlo, se plantea implementar un buzón anónimo físico y otro en línea para sugerencias y denuncias, realizar reuniones periódicas entre S.E.E.F. y las autoridades, y difundir el reglamento estudiantil en todos los cursos, asegurando información clara y acompañamiento real.">
+        <span class="pc-icon">⚖️</span>
+        <span class="pc-tag tag-derecho">Derechos</span>
+        <div class="pc-title pc-title-lg">Derechos Estudiantiles</div>
+        <p class="pc-desc">Protocolo claro para reportar irregularidades. Buzón anónimo físico y digital. Reuniones periódicas con autoridades. Difusión del reglamento en todos los cursos.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">01</div>
+      </div>
+
+      <div class="pc c6"
+        data-modal="voz"
+        data-icon="📣" data-tag="tag-derecho" data-taglabel="Participación"
+        data-title="Voz Estudiantil"
+        data-full="La Voz Estudiantil es una propuesta que busca garantizar una participación real y activa de los alumnos en las decisiones que los afectan, pasando de ser solo consultados a formar parte del proceso de decisión. Se plantea realizar asambleas abiertas mensuales con todos los cursos para presentar propuestas, votar iniciativas y dar seguimiento a compromisos asumidos, además de habilitar un formulario digital anónimo y permanente para recibir ideas y reclamos, con una respuesta pública mensual que asegure transparencia y cumplimiento.">
+        <span class="pc-icon">📣</span>
+        <span class="pc-tag tag-derecho">Participación</span>
+        <div class="pc-title">Voz Estudiantil</div>
+        <p class="pc-desc">Asambleas abiertas mensuales. Formulario digital anónimo permanente con respuesta pública mensual. De ser consultados, a formar parte de la decisión.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">02</div>
+      </div>
+
+      <div class="pc c6"
+        data-modal="buzon"
+        data-icon="📬" data-tag="tag-derecho" data-taglabel="Anonimato"
+        data-title="Buzón Anónimo"
+        data-full="Crear un canal protegido donde cada estudiante pueda expresar inquietudes, denunciar irregularidades o señalar injusticias sin miedo a represalias. El anonimato garantiza libertad de expresión y fortalece una cultura de transparencia y respeto dentro de la institución.">
+        <span class="pc-icon">📬</span>
+        <span class="pc-tag tag-derecho">Anonimato</span>
+        <div class="pc-title">Buzón Anónimo</div>
+        <p class="pc-desc">Canal físico y digital protegido para expresar inquietudes y denunciar irregularidades sin miedo a represalias. Libertad de expresión garantizada.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">03</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- TRANSPARENCIA -->
+  <div class="cat-block" data-category="transparencia" id="cat-trans">
+    <div class="cat-label">
+      <div class="cat-icon">📊</div>
+      <div class="cat-name">Transparencia & Comunicación</div>
+      <div class="cat-count">5 propuestas</div>
+    </div>
+    <div class="bento">
+
+      <div class="pc c4"
+        data-modal="plataforma"
+        data-icon="💻" data-tag="tag-trans" data-taglabel="Digital"
+        data-title="Plataforma Estudiantil"
+        data-full="Desarrollar un espacio digital oficial donde los estudiantes puedan encontrar propuestas, comunicados, novedades y avances de gestión. Una plataforma clara y organizada mejora la comunicación, evita desinformación y acerca la gestión a toda la comunidad.">
+        <span class="pc-icon">💻</span>
+        <span class="pc-tag tag-trans">Digital</span>
+        <div class="pc-title">Plataforma Estudiantil</div>
+        <p class="pc-desc">Espacio digital oficial con propuestas, comunicados y avances de gestión. Comunicación clara que evita desinformación.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">01</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="reclamos"
+        data-icon="🔍" data-tag="tag-trans" data-taglabel="Seguimiento"
+        data-title="Seguimiento de Reclamos"
+        data-full="Implementar un sistema público donde cada reclamo tenga un estado visible (recibido, en revisión, resuelto), asegurando que ninguna solicitud quede sin respuesta. Esto genera confianza institucional y demuestra compromiso real con las soluciones.">
+        <span class="pc-icon">🔍</span>
+        <span class="pc-tag tag-trans">Seguimiento</span>
+        <div class="pc-title">Seguimiento de Reclamos</div>
+        <p class="pc-desc">Sistema público con estado visible por reclamo: recibido, en revisión, resuelto. Ninguna solicitud sin respuesta.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">02</div>
+      </div>
+
+      <div class="pc c4"
+        data-modal="encuestas"
+        data-icon="📊" data-tag="tag-trans" data-taglabel="Datos"
+        data-title="Encuestas Periódicas"
+        data-full="Realizar consultas regulares para conocer la opinión estudiantil, medir el nivel de satisfacción y detectar problemas antes de que crezcan. Escuchar de manera constante permite tomar decisiones basadas en datos reales y fortalecer la representación estudiantil.">
+        <span class="pc-icon">📊</span>
+        <span class="pc-tag tag-trans">Datos</span>
+        <div class="pc-title">Encuestas Periódicas</div>
+        <p class="pc-desc">Consultas regulares para medir satisfacción y detectar problemas antes de que crezcan. Decisiones basadas en datos reales.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">03</div>
+      </div>
+
+      <div class="pc c6"
+        data-modal="boletin"
+        data-icon="📰" data-tag="tag-trans" data-taglabel="Comunicación"
+        data-title="Boletín Estudiantil"
+        data-full="Crear un medio oficial donde los estudiantes puedan informar, opinar y generar contenido fomenta el pensamiento crítico y la participación activa. El boletín se convierte en un espacio de identidad colectiva, donde la comunidad estudiantil comunica desde su propia perspectiva.">
+        <span class="pc-icon">📰</span>
+        <span class="pc-tag tag-trans">Comunicación</span>
+        <div class="pc-title">Boletín Estudiantil</div>
+        <p class="pc-desc">Medio oficial donde los estudiantes informan, opinan y generan contenido. Identidad colectiva desde la perspectiva estudiantil.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">04</div>
+      </div>
+
+      <div class="pc c3"
+        data-modal="redes"
+        data-icon="📱" data-tag="tag-trans" data-taglabel="Social"
+        data-title="Redes Activas"
+        data-full="Gestionar de manera profesional las redes de S.E.E.F. garantiza información clara, dinámica y atractiva. Una presencia digital constante fortalece la conexión con los estudiantes y mantiene a todos actualizados en tiempo real.">
+        <span class="pc-icon">📱</span>
+        <span class="pc-tag tag-trans">Social</span>
+        <div class="pc-title">Redes Activas</div>
+        <p class="pc-desc">Gestión profesional de redes para información dinámica y atractiva en tiempo real.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">05</div>
+      </div>
+
+      <div class="pc c3"
+        data-modal="informes"
+        data-icon="📋" data-tag="tag-trans" data-taglabel="Gestión"
+        data-title="Informes Públicos"
+        data-full="Publicar reportes mensuales sobre actividades y gastos asegura una gestión abierta y verificable. La transparencia genera confianza y demuestra compromiso con el uso correcto de los recursos.">
+        <span class="pc-icon">📋</span>
+        <span class="pc-tag tag-trans">Gestión</span>
+        <div class="pc-title">Informes Públicos</div>
+        <p class="pc-desc">Reportes mensuales sobre actividades y gastos. Gestión abierta y verificable para toda la comunidad.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">06</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- DEPORTE -->
+  <div class="cat-block" data-category="deporte" id="cat-deporte">
+    <div class="cat-label">
+      <div class="cat-icon">🏅</div>
+      <div class="cat-name">Deporte & Selecciones</div>
+      <div class="cat-count">1 propuesta</div>
+    </div>
+    <div class="bento">
+      <div class="pc c12 featured"
+        data-modal="selecciones"
+        data-icon="🏅" data-tag="tag-deporte" data-taglabel="Deporte"
+        data-title="Apoyo a las Selecciones Deportivas del Colegio"
+        data-full="Proponemos fortalecer el apoyo a las selecciones deportivas del colegio mediante acompañamiento constante, mejor organización y reconocimiento a quienes representan a la institución. Esto incluye coordinación de entrenamientos, gestión de materiales necesarios, difusión de competencias y reconocimiento público a los equipos. Creemos que apoyar a nuestras selecciones no solo mejora el rendimiento deportivo, sino que también fortalece el sentido de pertenencia y el orgullo de toda la comunidad educativa.">
+        <span class="pc-icon">🏅</span>
+        <span class="pc-tag tag-deporte">Deporte Institucional</span>
+        <div class="pc-title pc-title-lg">Apoyo a las Selecciones Deportivas</div>
+        <p class="pc-desc">Acompañamiento constante, coordinación de entrenamientos, gestión de materiales, difusión de competencias y reconocimiento público a los equipos que representan al colegio. Orgullo de toda la comunidad.</p>
+        <div class="pc-badge">Leer más →</div>
+        <div class="pc-num">01</div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /props-container -->
+
+<!-- MODAL -->
+<div class="modal-bg" id="modal-bg">
+  <div class="modal" id="modal">
+    <button class="modal-close" id="modal-close">✕</button>
+    <span class="modal-icon" id="m-icon"></span>
+    <span class="modal-tag" id="m-tag"></span>
+    <div class="modal-title" id="m-title"></div>
+    <div class="modal-body" id="m-body"></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="brand">S.E.E.F.</div>
+  <span>Colegio Alemán del Sud · Tarija · Gestión 2026</span>
+  <a href="seef.html" style="color:var(--granate);text-decoration:none;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase">← Volver al Inicio</a>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(loop)})();
+document.querySelectorAll('a,button,.pc,.f-tab').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('hov'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('hov'));
+});
+
+// HAM
+document.getElementById('ham').addEventListener('click',function(){
+  document.getElementById('mob').classList.toggle('open');
+});
+
+// PROGRESS BAR
+const pbar=document.getElementById('pbar');
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const pct=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100;
+  pbar.style.width=pct+'%';
+});
+
+// INTERSECTION OBSERVER
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')});
+},{threshold:0.08});
+document.querySelectorAll('.cat-block,.pc').forEach((el,i)=>{
+  if(el.classList.contains('pc')) el.style.transitionDelay=(i%4)*0.07+'s';
+  io.observe(el);
+});
+
+// FILTER TABS
+const tabs=document.querySelectorAll('.f-tab');
+const blocks=document.querySelectorAll('.cat-block');
+tabs.forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    tabs.forEach(t=>t.classList.remove('on'));
+    tab.classList.add('on');
+    const cat=tab.dataset.cat;
+    blocks.forEach(b=>{
+      if(cat==='all'||b.dataset.category===cat){
+        b.classList.remove('hidden');
+        // re-trigger animation
+        b.classList.remove('vis');
+        setTimeout(()=>io.observe(b),50);
+      } else {
+        b.classList.add('hidden');
+      }
+    });
+  });
+});
+
+// MODAL
+const modalBg=document.getElementById('modal-bg');
+const mIcon=document.getElementById('m-icon');
+const mTag=document.getElementById('m-tag');
+const mTitle=document.getElementById('m-title');
+const mBody=document.getElementById('m-body');
+
+document.querySelectorAll('.pc[data-modal]').forEach(card=>{
+  card.addEventListener('click',()=>{
+    mIcon.textContent=card.dataset.icon;
+    mTag.textContent=card.dataset.taglabel;
+    mTag.className='modal-tag '+card.dataset.tag;
+    mTitle.textContent=card.dataset.title;
+    mBody.textContent=card.dataset.full;
+    modalBg.classList.add('open');
+    document.body.style.overflow='hidden';
+  });
+  card.style.cursor='none';
+});
+
+function closeModal(){
+  modalBg.classList.remove('open');
+  document.body.style.overflow='';
+}
+document.getElementById('modal-close').addEventListener('click',closeModal);
+modalBg.addEventListener('click',e=>{if(e.target===modalBg)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+</script>
+</body>
+</html>
